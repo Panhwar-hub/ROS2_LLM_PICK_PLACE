@@ -1,0 +1,14 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ros2-llm-pick-place:dev
+    container_name: pickplace
+    ports:
+      - "127.0.0.1:6080:6080"   # browser desktop, reachable from this Mac only
+    volumes:
+      - ./:/ws                  # the repo is the ROS 2 workspace (src/, build/, install/)
+    shm_size: 2gb               # DDS and Gazebo need more shared memory than Docker's 64 MB
+    tty: true
+    stdin_open: true

@@ -1,0 +1,12 @@
+# colcon output
+build/
+install/
+log/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# secrets (LLM API key goes here, never commit it)
+.env
+# macOS
+.DS_Store
